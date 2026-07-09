@@ -1,16 +1,18 @@
 ## Warzone Manual
 
-A digital manual for the Warzone paper-and-pencil strategy game  
-Use a remotely hosted instance here: [Manual](http://darktree.net/projects/warzone)
+A digital manual for the Warzone Open Rules table-top strategy game.
 
-### To start locally
+### To edit locally
+
+Use an editor like [Typesetter](https://flathub.org/en/apps/net.trowell.typesetter) to edit the `manual.typ`, or use the CLI Typst compiler:
+
 ```bash
-git clone https://github.com/magistermaks/manual
-cd manual
-php -S localhost:8080
+# Convert the Typst document to a PDF
+typst compile manual.typ
 ```
 
-And then open `localhost:8080/index.php` in web browser.
+This will generate a `manual.pdf` file.
 
 ## License
-All Rights Reserved (C) magistermaks 2022
+
+All Rights Reserved (C) magistermaks 2026
