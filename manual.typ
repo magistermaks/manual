@@ -1,5 +1,9 @@
 #set text(font: "Noto Sans", size: 11pt, lang: "en")
 
+#place(center + horizon, 
+  image("images/warzone.png")
+)
+
 #set page(
   footer: context [
     #set text(fill: gray)
@@ -16,6 +20,8 @@
   ]
 )
 
+#show link: underline
+#show link: emph
 #show title: set text(size: 1.4em)
 #show title: set block(below: 0.3em)
 #show heading.where(level: 1): set text(size: 1.4em)
@@ -98,22 +104,11 @@
     
     #img("test.png")
     
-    Use the links below to jump to another chapter, or just read the whole manual. 
+    You can use the table of contents below to jump to a relevant section. Thanks for playing Warzone!
     
-    + introduction
-    + basics
-    + statistics
-    + building
-    + other structures
-    + colonization
-    + bombs
-    + units
-    + water
-    + the capital and cities
-    + colonies
-    + losing
-    + upgrades
-    + trading
+    #v(1em)
+    #outline(title: none, depth: 1)
+  
 
 ]
 
@@ -130,7 +125,7 @@
       
     New units can only be summoned inside your country at most 10 tiles (you can count diagonally) from the capital and must follow normal unit movement rules.
 
-    Learn how to move your units in the units chapter. 
+    Learn how to move your units in the #link(<units>)[units] chapter. 
       
   ]
   
@@ -162,9 +157,9 @@
     #img("colonize_after.png")
     #colbreak()
       
-    The border after rolling #lucky(). 
+    The border after rolling #lucky() and moving the unit 2 tiles forward. 
     Remember that you can only colonize once per turn and that you cannot take over the territory of other countries (there is a separate colonization method for that). 
-    Learn more in the colonization chapter.
+    Learn more in the #link(<colonization>)[colonization] chapter.
       
   ]
   
@@ -195,7 +190,7 @@
     - The number between the square brackets is the material count in "local warehouse"
     - "Xam Empire" is the country name
     - "Bob" is the player name
-    - The arrow in the top-right corner is described in more details in the trading chapter.
+    - The arrow in the top-right corner is described in more details in the #link(<trading>)[trading] chapter.
   
     And the boxed "1" followed by an "13" indicates 13m in non-local warehouse \#1. 
   
@@ -211,7 +206,7 @@
 
   === warehouses
 
-  Local warehouse has the maximum capacity of 10m by default and 20m if you bought the capacity upgrade in the parliament (#icon("parliament.png", "Parliament")). To be able to build more expensive buildings you will need something a bit more roomy - a fully-fledged warehouse, learn more about that in the building chapter. 
+  Local warehouse has the maximum capacity of 10m by default and 20m if you bought the capacity upgrade in the parliament (#icon("parliament.png", "Parliament")). To be able to build more expensive buildings you will need something a bit more roomy - a fully-fledged warehouse, learn more about that in the #link(<buildings>)[buildings] chapter. 
 
   You can freely move materials between all your warehouses at any point of your turn. 
 
@@ -238,11 +233,23 @@
 
 #inset()[
 
-  You can build buildings only inside of your country, all buildings require some amount of materials to construct. When you construct any structure (like a factory, warehouse or bridge) you can use it starting with the next turn, not immidietly. Also note that buildings cannot be moved after you place them (of course as long as you didn't end your move it's fine to change your mind about anything). You can also demolish buildings to immediately get back 40% of their price (rounded down) if they are not in use (you can't demolish a factory while also producing ammunition) AND you have some space to store the materials - you can't destroy a building if none of the materials would fit into any warehouse. You can't build over units, move them out of the way first. 
+  You can build buildings only inside of your country, all buildings require some amount of materials to construct. 
+  When you construct any structure (like a factory, warehouse or bridge) you can use it starting with the next turn,
+  (The building is considered working right after you end your turn, this detail can make a big difference when it comes to Shields!).
+  Also note that buildings cannot be moved after you place them (of course as long as you didn't end your turn it's fine to change your mind about anything). 
+  You can't build on units, move them out of the way first if you want to construct something where they stand.
+  
+  You can demolish buildings to immediately (in the same turn) get back 40% of their 
+  original price (rounded down) but only if they are not in use (you can't demolish a factory while also producing ammunition) AND you have 
+  to have some space to store the materials - you can't destroy a building if *none* of the materials would fit into any warehouse.
 
   #building("warehouse.png", "Warehouse", "10m")
   
-  Allows you to store up to 100m. Every warehouse has a unique for its country number (from 1 to 9) in the empty slot on its right side. See statistics to learn how to denote materials being stored in one. You can have a maximum of 9 warehouses, and if by some chance you happen to gain one more it immediately collapses and the contents are lost. You cannot demolish a non-empty warehouse. This is usually the first building you will want to construct as it allows you to gather over 10 materials. Warehouses are also one of the few buildings you are allowed to rotate. 
+  Allows you to store up to 100m. Every warehouse has a unique for its country number (from 1 to 9) in the empty slot on its right side. See #link(<statistics>)[statistics] 
+  to learn how to denote materials being stored in one. You can have a maximum of 9 warehouses, and if by some chance you happen to gain more it immediately collapses
+  and the contents are lost. You cannot demolish a non-empty warehouse.
+  
+  Warehouse is usually the first building you will want to construct as it allows you to hold more than 10 materials, it is also one of the few buildings you are allowed to rotate sideways when placing.
   
   #building("factory.png", "Factory", "10m")
   
@@ -258,8 +265,10 @@
   
   #building("harbor.png", "Harbor", "10m")
   
-  Can be used to construct ships, it must be placed next to water.
-  For more info about using ships see the #link(<water>)[water] chapter.
+  Allows you to construct new ships and place them on the neighbouring water tiles.
+  When building a harbor it must be placed next to at least one tile of water.
+  Ships on water tiles neighbouring with a harbor are to be considered _docked_.
+  For more information about using ships see the #link(<water>)[water] chapter.
   
   #building("shield.png", "Shield", "20m")
   
@@ -291,7 +300,13 @@
 
   #building("pier.png", "Pier", "5m")
   
-   A 1x1 rotatable water structure that allows you to dock your ships and link colonies, learn more in the #link(<water>)[water] chapter. 
+   Piers are a 1x1 structure that can be built on water, with one side touching the land, 
+  used to connect a colony with the rest of the country. 
+  It can also be constructed extraterritorially by your ships. When built, it automatically grants you
+  one tile of terrain (the piece of land it faces). If that piece of terrain is taken from you by 
+  another player, the symbol on the pier changes, and the pier stops being yours. 
+  Ships on water tiles neighbouring with a pier are to be considered _docked_.
+  Learn more in the #link(<water>)[water] and #link(<colonies>)[colonies] chapters.
 
 ]
 
@@ -330,7 +345,7 @@
     
     == fortifications
     
-    From left to right, fences (Fence) 1m, walls (Wall) 3m, and coastal defenses (Coastal Defenses) 2m. Learn more in the units and water chapters. A fence can be upgraded to a wall by paying 2m. 
+    From left to right, fences (Fence) 1m, walls (Wall) 3m, and coastal defenses (Coastal Defenses) 2m. Learn more in the units and #link(<water>)[water] chapters. A fence can be upgraded to a wall by paying 2m. 
   
   ]
   
@@ -361,7 +376,7 @@
   
   If you manage to encircle some territory (that is - there is a ring of your territory around it, be it with normal or military colonization) you gain all of it, unless the territory belongs to another player and has a city, fortress or the country capital inside. The encircled territory can contain some uncolonizable tiles like water, lava, or radiation. 
   
-  The military colonization can even be used to completely conquer a nation (see cities), but it does have a price - it requires a payment of 2 ammunition to perform. In all aspects other than the cost and implications it works very much in the same way the normal one does, but can't be used to gain any "not owned" territory (that can only be done with the normal one). This colonization is also blocked by units of other players - you can't gain the tiles on which the units are located nor the ones behind them (that can only apply if you would roll a #lucky()). 
+  The military colonization can be used to completely conquer a nation (see cities), but it does have a price - it requires a payment of 2 ammunition to perform. In all aspects other than the cost and implications it works very much in the same way the normal one does, but can't be used to gain any "not owned" territory (that can only be done with the normal one). This colonization is also blocked by units of other players - you can't gain the tiles on which the units are located nor the ones behind them (that could potentially apply if you were to roll a #lucky()). 
 
   #columns(2)[
   
@@ -384,6 +399,11 @@
   This chapter depicts how bomb explosions work, to learn how to send those bombs to their target see the Rocket Launcher (#icon("launcher.png", "Rocket Launcher")) in the #link(<buildings>)[buildings] chapter. 
   
   The tiles marked black inside of the pattern on those drawings are covered with radiation after detonation, all other ones are just destroyed. When even a single tile of a building is destroyed the whole building is as well. 
+  
+  Radiation is only ever placed on non-water/non-lava tiles that can be destroyed by normal detonation. 
+  If you shoot a city (or capital) with a dirty bomb, the radiation won't be placed on the city; the same applies to nuclear warheads.
+  
+  #v(1em)
   
   #columns(2)[
   
@@ -414,7 +434,7 @@
     
     == nuclear warhead
     
-    Destroys an enormous area and covers a large part of it with radiation, a direct strike of this fat boy can destroy entire cities and the capital in nuclear flames. // TODO Learn more in the #link(<cities>)[cities] chapter. 
+    Destroys an enormous area and covers a large part of it with radiation, a direct strike of this fat boy can destroy entire cities and the capital in nuclear flames. Learn more in the #link(<cities>)[cities] chapter. 
   
   ]
 
@@ -482,16 +502,16 @@
   
   ]
   
-  == destroying buildings
+  == attacking buildings
   
-  You can destroy buildings of your enemy (or your own if you want) by shooting them *4 times in one turn* with your units. There are some exceptions that require less ammunition to destroy. 
+  You can destroy buildings of your enemy (or your own if you want) by shooting them *3 times in one turn* with your units. There are some exceptions that require less ammunition to destroy. Some structures like the City, Fortress, and the Captital, can't be attacked. 
   
-  Those structures require only 2 ammunition: 
+  Those structures require only 2 ammunition to destroy: 
     - Piers
-    - Bridges (you need to be shooting the same tile)
+    - Bridges (you need to be shooting the same tile!)
     - Mines (of any type)
     
-  And those require only 1 ammunition:
+  And those require only 1 ammunition to destroy:
     - All fortifications
     - Rails (single piece)
     - Railway stations
@@ -508,11 +528,11 @@
 
   == ships
   
-  Ships are made in a #icon("harbor.png", "Harbor") and can move on water. The table below shows the maximum amounts of goods that can be stored on a war ship of given tier. The ships of tier 1 and 2 can be upgraded after being build to tier 2 and 3 respectively by paying 5m while docked in a _harbor_ (#icon("harbor.png", "Harbor")). You can upgrade the ships of other players. 
+  Ships are made in a #icon("harbor.png", "Harbor") and can move on water. The table below shows the maximum amounts of goods that can be stored on a war ship of given tier. The ships of tier 1 and 2 can be upgraded after being build to tier 2 and 3 respectively by paying 5m while docked in a Harbor (#icon("harbor.png", "Harbor")). You can upgrade the ships of other players. 
   
   #table(
     columns: 8,
-    inset: 10pt,
+    inset: (x: 10pt),
     align: horizon,
     fill: (x, y) => if y == 0 { rgb("#d5d5d5") },
     stroke: 1pt,
@@ -533,36 +553,74 @@
     "3", "15m", "5", "10", "2", "4", "10", "Destroyer",
   )
   
-  *Building:* When a ship is constructed it must be placed touching the harbor so that it is docked, it can then be used starting with the next turn. Every ship is marked on the map with a number, that number must correspond to a entry in _ship list_. With every new ship constructed pick a number one larger than the current biggest one and add a new entry of that number to the ship list. 
+  *Building:* When a ship is constructed it must be placed touching the harbor so that it is docked, it can then be used starting with the next turn. Every ship is marked on the map with a number,  that number must correspond to a entry in the _ship list_. With each new ship pick a number larger by one, there is no limit on how large this number can get (ship numbers can have multiple digits). 
   
-  *Actions:* A ship can do one of two things: shoot or move, similarly to units. If a ship doesn't shoot it also has the option to land troops, build a pier, and move resources (only when docked/next to another ship) either after of before moving. A ship is considered docked when it touches a pier or harbor. 
+  *Actions:* A ship can do one of two things: shoot or move, similarly to units. If a ship doesn't shoot it also has the option to land troops, build a pier, and move resources (only when docked/next to another ship) either after or before moving. A ship is considered docked when it touches a pier or harbor. 
 
-  *Damage:* When a ship is hit with ammunition it loses 1 armor, when that runs out it loses one tier (and all the resources that don't fit anymore) when the tier gets to 0 the ship sinks. If a bomb (or torpedo) hits a ship it immediately sinks. 
+  #columns(2)[
+    
+      #img("ship_docked.png")
+      #colbreak()
+      
+      Shown in red are the undocked ships, and in green the docked ones. A single structure can have multiple ships docked at the same time.
+    
+  ]
 
-  *Movement:* Ships can move only on water tiles (duh!) it can swim under bridges but can't stop there, it can however both swim though and stop on tiles with coastal defenses. The number of tiles a ship can traverse in a single turn is determined by its speed value from the table above. 
+  *Damage:* When a ship is hit with ammunition it loses 1 armor, when that runs out it loses one tier (and all the resources that don't fit anymore) when the tier gets to 0 the ship sinks. If a bomb (or torpedo) hits a ship it immediately sinks.
+
+  *Movement:* Ships can move only on water tiles _(duh!)_ it can swim under bridges but can't stop there, it can however both swim though and stop on tiles with coastal defenses. The number of tiles a ship can traverse in a single turn is determined by its speed value from the table above.
   
-  *Landing:* Landing can be performed only when the ship touches land (no coastal defenses between them). It allows you to get max 4 units from the ship onto the ground 1 tile (with diagonals) from the ship. You can also load max 4 units from those tiles back onto the ship, players without territory can also exchange resources with units standing in this area. 
+  *Defences:* A ship _can_ stay on the same water tile the coastal defenses are located. but it can't land units nor build a pier there. Remember that there can be multiple coastal defenses on one water tile (up to the theoretical 4) but that is still treated as a single structure and can be destroyed with a single ammunition.
   
-  *Piers:* A ship can build a pier 1 tile from itself (diagonals count). When you build a pier it automatically grants you 1 tile of territory, irrespective of who owned that tile before. Learn more in #link(<buildings>)[buildings] chapter. If that tile is ever taken by another player the symbol on the pier changes respectively to match the new owner.
+  *Landing:* Landing can be performed only when the ship touches land (no coastal defenses between them). It allows you to get max 4 units from the ship onto the ground 1 tile (with diagonals) from the ship. You can also load max 4 units from those tiles back onto the ship, players without a country can also exchange resources with units standing in this area and the ship.
   
-  *Resources:* While the ship is docked you can move any resources between the country that owns the pier or hearbor and your ship. You can also put people on a ship by moving them "into" the pier or harbor. If you don't want your units on a ship anymore you can do the same things in reverse. When two ships touch each other you can move any resources (and units) between them. Remember that you can only put unarmored units on ships. There are no limits on transferring resources and units. For a ship to be able to move it must have at least one unit on board, if a unit of another country tries to enter an empty ship the ship becomes theirs. 
-  
-  *Shooting:* Ships can shoot in two ways, either using torpedoes (bombs) or ammunition. Torpedoes can only go in a straight line from the ship (up to 4 tiles) and always hit the first thing they encounter, be it another ship, a bridge, unit, or factory (yes they can go onto land). They work similarly to bombs but destroy only a single tile. Shooting with ammunition works similarly to doing the same with normal units, but has the range of 2 in all directions (including diagonally) and can't be blocked (it always hits the target, even if there is something in the way). A ship can use both ammunition and torpedoes in the same turn. 
-  
-  *Defences:* A ship can stay on the same water tile the coastal defenses are located. but it can't land units nor build a pier there. Remember that there can be multiple coastal defenses on one water tile (up to the theoretical 4) but that is still treated as a single structure and can be destroyed with a single ammunition. 
-  
-  *Shield:* Ships of tiers 2 and 3 can purchase a so called "shield module" for 5m while in a harbor. It allows you to shot down bombs that _fall_ in a range of 2 tiles (without diagonals) with your own bombs (the ones stored on the ship). 
-  
-  *Sinking:* When the ship sinks (or loses a tier causing some people to be lost as they don't fit anymore) and is within 2 tiles of any land, you can evacuate all the to-be-lost units onto the land, as long as they fit in that 2 tile area. 
+  *Piers:* A ship can build a pier next to itself. When you build a pier it automatically grants you 1 tile of territory, irrespective of who owned that tile before. Learn more in #link(<buildings>)[buildings] chapter. If that tile is ever taken by another player the symbol on the pier changes respectively to match the new owner.
   
   #columns(2)[
   
-    #img("ship_madness.png")
+    #img("ship_landing.png")
     #colbreak()
     
-    The gray line around ship 4 shows the torpedo fire range, and the gray line around ship 5 shows the ammunition fire range. Ships 1 and 7 are considered docked to a pier and harbor respectively. The pink dots show where ship 3 can build a Pier and green dots show where ship 2 can land units. The red line around the ship 1 shows the range of the Shield Module.
+    The dots show where the respective ships can land troops, and the colored piers show where they can build a new pier. The landed units can't be moved in the same turn after exiting the ship.
+    
+  ]
+  
+  *Resources:* While the ship is docked you can move any resources between the country that owns the pier or hearbor and your ship. You can also put people on a ship by moving them "into" the pier or harbor. If you don't want your units on a ship anymore you can do the same things in reverse. When two ships touch each other you can move any resources (and units) between them. Remember that you can only put unarmored units on ships. There are no limits on transferring resources and units. For a ship to be able to move it must have at least one unit on board, if a unit of another country tries to enter an empty ship the ship becomes theirs. 
+  
+  #columns(2)[
+  
+    #img("ship_loading.png")
+    #colbreak()
+    
+    The image on the left shows two units entring ship 1 - one though a pier and one directly from the land as it stands in the landing zone. Entering a ship though a harbor works the same as doing it though a pier, as seen with ship 2.
   
   ]
+  
+  *Shooting:* Ships can shoot in two ways, either using torpedoes (bombs) or ammunition. Torpedoes can only go in a straight line from the ship (up to 4 tiles) and always hit the first thing they encounter, be it another ship, a bridge, unit, or factory (yes they can go onto land). They work similarly to bombs but destroy only a single tile. Shooting with ammunition works similarly to doing the same with normal units, but has the range of 2 in all directions (including diagonally) and can't be blocked (it always hits the target, even if there is something in the way). A ship can use both ammunition and torpedoes in the same turn.
+  
+  #columns(2)[
+  
+    #img("ship_ranges.png")
+    #colbreak()
+    
+    The red outline around ship 1 shows its torpedo firing range, and the red outline around ship 2 shows its ammunition fire range.
+  
+  ]
+  
+  *Shield:* Ships of tiers 2 and 3 can purchase a so called "shield module" for 5m while in a _harbor_. It allows you to shot down bombs that _fall_ in a range of 2 tiles (without diagonals) with your own bombs (the ones stored on the ship).
+  
+  #columns(2)[
+  
+    #img("ship_shield.png")
+    #colbreak()
+    
+    The red outline around ship 1 shows the range of its "shield module".
+      
+    Shield module is denoted in the ship list by adding a letter 's' in the tier column after the tier number. So Ship of tier 2 with a shield would have a tier '2s'.
+  
+  ]
+  
+  *Sinking:*  When the ship sinks (or loses a tier causing some people to be lost as they don't fit anymore) and is within 2 tiles of any land, you can evacuate all the to-be-lost units onto the land, as long as they fit in that 2 tile area (same area as defined by the ship's shooting range).
 
 ]
 
@@ -611,21 +669,29 @@
   
   Cities allow you to create a safe colony (a one that can't be disconnected from you). They are immune to bombs and similarly to the capital can be used to summon a unit every turn. They can be taken in all the same ways the capital can, when that happens a ring of terrain around it is granted to the conqueror. In a case that the city is the last remaining connection of a colony conquering it, grants the conqueror the terrain of the whole colony.
   
+  == protected range
+  
+  Protected range is a ring of terrain (see image below) around cities, fortresses and capitals in which all players except for the owner of said
+  center of power, have impeded ability to colonize both militarily and normally. If a #lucky() is rolled in this range
+  the dice must be rerolled until a different number is obtained.
+  
   #columns(2)[
   
     #img("city_ring.png")
     #colbreak()
     
-    == controlled territory
-    Taking a city carves a ring of terrain around it for you. Only tiles already owned by some other player are granted in this way (you won't gain any no man's territory). This mechanic takes tiles from all players in range, not only the original owner of the city. 
+    Another function of the protected range (shown on the image to the left) is that when you
+    conquere a city, fortress, or a capital that whole ring of terrain is aditionally granted to you.
+    Only tiles already owned by <em>some</em> other player are granted in this way (you won't gain any no man's territory).
   
   ]
   
   == fortresses
   
-  Fortresses allow you to connect a colony. They work in much the same way as cities, but can't be used to summon units. Upon being conquered they also grant you a ring of terrain (or the whole colony if they are the last link). You can't move your capital into a fortress. 
+  Fortresses allow you to connect a colony. They work in much the same way as cities, but can't be used to summon units. Upon being conquered they also grant you a ring of terrain (or the whole colony if they are the last link).
   
-   A fortress can be upgraded into a city, learn more in the #link(<buildings>)[building] chapter 
+  You can't move your capital into a fortress. 
+  A fortress can be upgraded into a city, learn more in the #link(<buildings>)[building] chapter 
 
 ]
 
@@ -633,7 +699,8 @@
 
 #inset()[
 
-  Colony is a territory not _directly_ connected with the rest of the country but with, for example, a bridge over a river. 
+  Colony is a territory not _directly_ connected with the rest of the country but, 
+  for example, with a bridge over a river, piers or cities.
 
   #columns(2)[
   
@@ -645,9 +712,15 @@
   ]
   
   == disconnected colonies
-   When a colony gets disconnected for all intents and purposes it should be treated as no man's land. You can't use the buildings located there, build new ones, demolish old ones, nor get materials from the mines, your units move as if outside of your country, you can't equip armor, *it can be colonized with both miliatry and normal colonization*, etc. But once you regain connection with the lost territory everything gets back to normal. Note that as a disconnected colony may also be treated a part of your normal territory that was separated from you, for example, by exchanging it or being cut off with military colonization.
+  When a colony gets disconnected for all intents and purposes it should be treated as no man's land. You can't use the buildings located there, 
+  build new ones, demolish old ones, nor get materials from the mines. 
+  Your units move as if outside of your country, and you can't equip armor on them.
+  One important difference is that it can be colonized with _both miliatry and normal_ colonization. 
+  Once you regain connection with the lost territory everything gets back to normal. 
 
-  Borders don't connect diagonally! 
+  Note that a part of your normal territory that was separated from you, for example, by exchanging parts of it or it being cut off with military colonization is to be considered a disconnected colony.
+  
+  It's also worth remembering here that borders don't connect diagonally! 
   
 ]
 
@@ -659,18 +732,20 @@
   
   You can now equip armor anywhere on the map, move unarmored units onto no man's land, trade with other countries by having at least one of your units on their territory and make kamikaze attacks! Also all your units gain one extra movement point so that they have 6 in total (equal to having the tactical maps upgrade). 
   
+  When you lose your country you do not loose local resources (such as ammunition, armor, bombs, etc.) and materials in the local warehouse. Those resources always remain yours.
+  
   If you have less than 12 units you most likely won't be able to retake the capital (and even with that it's quite unlikely) so you will need to find some "patron" to help you regain the fatherland by taking it from the occupier and transferring it back to you. Even when you have 0 people you can still return to the game if some other player retakes your capital and decides to give it back to you. Remember that this kind of territory transfers need to be agreed upon from both sides - you need to agree to your capital being returned to you. 
 
   == kamikaze attacks
   
-  The name is quite self-explanatory. If you own any bombs (normal, dirty, or nuclear) you can now detonate one of your units with them! (_grim!_)
+  The name is quite self-explanatory. If you own any bombs (normal, dirty, or even nuclear) you can now detonate one of your units with them!
   
   #columns(2)[
     
     #img("kamikaze.png")
     #colbreak()
     
-    Performing a kamikaze attack still requires the players to have bombs. 
+    The image shows an armored unit of Circle detonating itself with a normal bomb.
   
   ]
 
@@ -680,7 +755,7 @@
 
 #inset()[
 
-  For you to buy and use those upgrades you need at last one parliament in your country (learn more in #link(<buildings>)[buildings]), if you loose it all your upgrades deactivate but you don't loose them, once you rebuild the parliament they will start working again. When you buy an upgrade put your symbol next to the upgrade's on the parliament page/section of the map. Upgrades work immediately after being bought. 
+  For you to buy and use those upgrades you need at last one parliament in your country (learn more in #link(<buildings>)[buildings]), if you loose it all your upgrades deactivate but you don't loose them, once you rebuild the parliament they will start working again. When you buy an upgrade put your symbol next to the upgrade's on the parliament page/section of the map. Upgrades start working immediately (in the same turn) after being bought. 
 
   #let upgrade(path, name, cost, describe) = {
     v(1.5em)
