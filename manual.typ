@@ -1,4 +1,6 @@
 #set text(font: "Noto Sans", size: 11pt, lang: "en")
+#set par(justify: true)
+#set list(marker: image("images/icons/bullet.png", height: 1em))
 
 #place(center + horizon, 
   image("images/warzone.png")
@@ -47,7 +49,7 @@
 #set par(spacing: 0.5cm)
 
 #let img(path) = {
-  block(clip: true, radius: 10pt, image("images/" + path))
+  block(clip: true, radius: 8pt, image("images/" + path, width: 100%))
 }
 
 #let head(title, subtitle) = {
@@ -81,7 +83,7 @@
   box(
     height: 1em, 
     clip: false, 
-    baseline: 5%, 
+    baseline: 10%, 
     image("images/icons/" + icon, height: 1.25em, alt: label)
   )
 }
@@ -90,15 +92,16 @@
 
 #padcol(2)[
 
-    Warzone is a paper-and-pencil strategy game where you compete for resources. All you need to play is a automatic pencil, eraser (preferably small or also automatic) a single K6 dice and a notebook with grid paper where the game map will be located.
+    Warzone is a table-top strategy game where you compete for resources and territory. All you need to play is a automatic pencil, eraser (preferably small or also automatic) a single K6 dice and a notebook with grid paper where the game map will be located.
     
-    The main goal of the game is to survive, everything else is just a mean to an end. But the neat part is that there is no winning, or losing for that matter. Countries may rise and fall but players are never considered 100% gone, every country can be resurrected if there is a will to do so. Because of that even if everyone is conquered the last players is not a winner, as there are no losers. Conquering everyone would not be a victory but a failure of the world to stop that. This game is about the journey, the politics along the way, not the goal. 
+    The main goal of the game is to survive, everything else is just a mean to an end. But the neat part is that there is no winning, or losing for that matter. Countries may rise and fall but players are never considered 100% gone, every country can be resurrected if there is a will to do so. This game is about the journey, the politics, and the betrayals along the way, not the goal. Victories feel great and defeats personal and soul crashing. Play at you own (and you friendships) risk, and expect to get stabbed in the back. 
     
-    The last player in a round (the one who does his turn last) is the Game Master, they are responsible for keeping the game running. To his duties belong executing trades, incrementing the turn counter as well as some other minor things. 
+    The last player in a round (the one who does their turn last) is the Game Master, contrary to some other games they are not responsible for much. To their duties belong executing trades, incrementing the turn counter, as well as making sure people don't fight outside the game.
     
     Every player has to choose a symbol from the top row that will identify them (the ones in the bottom row show how a unit of that symbol looks with armor equipped). 
     
     #img("symbols.png")
+    #colbreak()
     
     To start playing you will also need a map, you can either use on of the publicly available ones and copy it into your notebook, or design your own, but know that it's not so simple to do right. After the map is drawn put away your pen you won't need it anymore everything after that point should be done with a pencil. 
     
@@ -116,7 +119,7 @@
 
 #inset()[
 
-  The two main resources you will need to manage are (the creatively named) Materials and Units. Every turn you can summon one new unit (for example #icon("infa_unit.png", "Infa Unit")) from your capital (#icon("infa_capital.png", "Infa Capital")) inside your country borders.
+  The two main resources you will need to manage are (the creatively named) _Materials_ and _Units_. Every turn you can summon one new unit (for example #icon("infa_unit.png", "Infa Unit")) from your capital (#icon("infa_capital.png", "Infa Capital")) inside your country borders.
   
   #columns(2)[
     
@@ -157,15 +160,17 @@
     #img("colonize_after.png")
     #colbreak()
       
-    The border after rolling #lucky() and moving the unit 2 tiles forward. 
+    The border after rolling #lucky() and moving the unit 2 tiles right. 
     Remember that you can only colonize once per turn and that you cannot take over the territory of other countries (there is a separate colonization method for that). 
     Learn more in the #link(<colonization>)[colonization] chapter.
       
   ]
   
-  You can also sometimes find Surface Deposits (#icon("surface_deposit.png", "Surface Deposit")) on the map, once they are inside your country you can at any point collect them and add 2m to your warehouse per every erased tile. 
+  You can also sometimes find Surface Deposits (#icon("surface_deposit.png", "Surface Deposit")) on the map, once they are inside your country you can, at any point, erase them and add 2m (2 Materials) to your warehouse per each tile.
 
-  At the beginning of every turn add the income to your warehouses (see #link(<statistics>)[statistics]), if not everything fits the excess will be lost, so be sure to have enough storage space for your materials by building a warehouse.
+  At the beginning of every turn add the income from your mines to the warehouses (see #link(<statistics>)[statistics]). If not everything fits the excess is lost, so be sure to have enough storage space for your materials by building a warehouse as soon as posible. You can learn about buildings in the see #link(<buildings>)[buildings] chapter.
+  
+  Remember to always summon new units, not summoning a unit is always a mistake, you need a lot of units to colonize, protect your country, and wage wars.
   
 ]
 
@@ -173,7 +178,7 @@
 
 #inset()[
 
-  Statistics are a separate from the main map page or section where all the information about the resources held by all players is stored. They are public for all to see and modify. 
+  Statistics are a separate from the main map page or section where all the information about the resources held by all players is stored. They are public for all to see and for you to modify. 
   Every player is given a row similar to the one below:
 
   #img("stats.png")
@@ -186,15 +191,19 @@
     - *N* is for nuclear weapons
     - *U* is for uranium
     - *R* is for dirty bombs
-    - The number after the plus sign is the income (the number of mines)
+    - The number after the plus sign is the income (the number of material mines)
     - The number between the square brackets is the material count in "local warehouse"
     - "Xam Empire" is the country name
     - "Bob" is the player name
     - The arrow in the top-right corner is described in more details in the #link(<trading>)[trading] chapter.
   
-    And the boxed "1" followed by an "13" indicates 13m in non-local warehouse \#1. 
+    #let boxed(body) = box(height: 1em, width: 1.2em, clip: false, align(horizon + center,  rect(height: 1.1em, width: 1.1em, body)))
+  
+    And the boxed #boxed("1") followed by  "13" indicates 13 materials in non-local warehouse \#1. 
   
     #colbreak()
+    
+    Your statistics sections doesn't need to looks _exactly_ like this, but it will probably be quite similar. 
     
     All the resources (apart from the materials stored in non-local warehouses) are tied to the player not the country, which means that you cannot be robbed of them even when your whole country is conquered. 
     
@@ -206,9 +215,9 @@
 
   === warehouses
 
-  Local warehouse has the maximum capacity of 10m by default and 20m if you bought the capacity upgrade in the parliament (#icon("parliament.png", "Parliament")). To be able to build more expensive buildings you will need something a bit more roomy - a fully-fledged warehouse, learn more about that in the #link(<buildings>)[buildings] chapter. 
+  Your local warehouse has the maximum capacity of 10 by default, and 20 if you bought the capacity upgrade in the parliament (#icon("parliament.png", "Parliament")). To be able to build more expensive buildings you will need something a bit more roomy - a fully-fledged warehouse, learn more about that in the #link(<buildings>)[buildings] chapter. 
 
-  You can freely move materials between all your warehouses at any point of your turn. 
+  You can freely move materials between all your warehouses at any point of your turn. This can be useful if one of your warehouses is at risk of being conquered or destroyed.
 
 ]
 
@@ -234,8 +243,8 @@
 #inset()[
 
   You can build buildings only inside of your country, all buildings require some amount of materials to construct. 
-  When you construct any structure (like a factory, warehouse or bridge) you can use it starting with the next turn,
-  (The building is considered working right after you end your turn, this detail can make a big difference when it comes to Shields!).
+  When you construct any structure (like a factory, warehouse or bridge) you can use it starting with the next turn - 
+  the building is considered working right after you end your turn. (This detail can make a big difference, for example, when it comes to Shields!).
   Also note that buildings cannot be moved after you place them (of course as long as you didn't end your turn it's fine to change your mind about anything). 
   You can't build on units, move them out of the way first if you want to construct something where they stand.
   
@@ -247,7 +256,7 @@
   
   Allows you to store up to 100m. Every warehouse has a unique for its country number (from 1 to 9) in the empty slot on its right side. See #link(<statistics>)[statistics] 
   to learn how to denote materials being stored in one. You can have a maximum of 9 warehouses, and if by some chance you happen to gain more it immediately collapses
-  and the contents are lost. You cannot demolish a non-empty warehouse.
+  and the contents are lost. You cannot demolish a non-empty warehouse, but it can be destroyed by your enemies, so be careful!
   
   Warehouse is usually the first building you will want to construct as it allows you to hold more than 10 materials, it is also one of the few buildings you are allowed to rotate sideways when placing.
   
@@ -255,20 +264,20 @@
   
   Allows you to produce ammunition (1a for 1m) and armor (1z for 1m). One factory can produce 2 things per turn, the produced articles are immediately available for use (in the same turn). 
   
+  #building("parliament.png", "Parliament", "10m")
+  
+  Allows you to buy upgrades, those upgrades will works as long as you have at least one parliament in your country. 
+  See the list of available upgrades in the #link(<upgrades>)[upgrades] chapter. When you loose the parliament you do not loose your upgrades, but they do deactivate until you can get a new parliament.
+  
   #building("bomb_factory.png", "Bomb Factory", "20m")
   
   Allows you to produce bombs (1b for 10m), nuclear weapons (1n for 100m + 1u), and dirty bombs (1r for 1b + 1u). One bomb factory can produce 1 thing per turn, the produced articles are NOT immediately available for use, they are considered ready right after your turn ends. 
   
+  Bomb factories work with very volatile materials and explode when destroyed (you can still demolish them just fine). When exploding they destroy all neighboring tiles. Look at the "Safe Refining" parliamentary upgrade to avoid this.
+  
   #building("launcher.png", "Rocket Launcher", "20m")
   
   Allows you to shot others (or yourself) with bombs (b), nuclear weapons (n), and dirty bombs (r) if they are within range (you can count diagonally) of 10 tiles on a A5 map, 20 tiles on a A4 map, 30 on a A3 one, and so on. One launcher can be used once per turn.
-  
-  #building("harbor.png", "Harbor", "10m")
-  
-  Allows you to construct new ships and place them on the neighbouring water tiles.
-  When building a harbor it must be placed next to at least one tile of water.
-  Ships on water tiles neighbouring with a harbor are to be considered _docked_.
-  For more information about using ships see the #link(<water>)[water] chapter.
   
   #building("shield.png", "Shield", "20m")
   
@@ -280,13 +289,17 @@
     #colbreak()
     
     Shield protects an area in Manhattan distance of 5 tiles from itself (marked on the image with a gray line). Be aware that because of the way bombs work even though the #icon("bomb_factory.png", "Bomb Factory") is inside the protected area it can still be destroyed by shooting the *A* point. To make sure your buildings are safe place them at a distance of 4 tiles from the shield, like the two factories.
+    
+    It's usually a good idea to plan where you will place your shield before placing the other buildings to get them all under its umbrella.
   
   ]
   
-  #building("parliament.png", "Parliament", "10m")
+   #building("harbor.png", "Harbor", "10m")
   
-  Allows you to buy upgrades, those upgrades will works as long as you have at least one parliament in your country. 
-  See the list of available upgrades in the #link(<upgrades>)[upgrades] chapter. 
+  Allows you to construct new ships and place them on the neighbouring water tiles.
+  When building a harbor it must be placed next to at least one tile of water.
+  Ships on water tiles neighbouring with a harbor are to be considered _docked_.
+  For more information about using ships see the #link(<water>)[water] chapter.
   
   #building("infa_city.png", "City", "100m")
 
@@ -300,8 +313,7 @@
 
   #building("pier.png", "Pier", "5m")
   
-   Piers are a 1x1 structure that can be built on water, with one side touching the land, 
-  used to connect a colony with the rest of the country. 
+   Piers are a 1x1 structure that can be built on water, with one side touching the land. They are used to connect a colony with the rest of the country. 
   It can also be constructed extraterritorially by your ships. When built, it automatically grants you
   one tile of terrain (the piece of land it faces). If that piece of terrain is taken from you by 
   another player, the symbol on the pier changes, and the pier stops being yours. 
@@ -361,6 +373,8 @@
   ]
   
   Railroads can be build one tile at a time - you can always add some more rails and more stations but bridges are considered a single structure and have to be build in one go. 
+  
+  Bridges also work as rails when connected to a rail network, you can use them link stations on two different lands and traverse even larger distances.
 
 ]
 
@@ -370,23 +384,51 @@
 
   The basics of using colonization where outlined in the #link(<basics>)[basics] chapter, here it will be described in more detail. To colonize with a unit that unit doesn't necessarily have to stand at the border, for example it can stand one tile away but then your only chance to gain anything with such a unit to to roll a #lucky(). Remember that borders don't connect diagonally! 
 
-  There are two types of colonization: normal - used to take territory that didn't belong to anyone else before, and military that can be used to steal (or as some may call it "justly regain") territory owned by other players. 
+  There are two types of colonization: _normal_ - used to take territory that didn't belong to anyone else before, and _military_ that can be used to steal (or as some may call it "justly regain") territory owned by other players. 
 
+  #columns(2)[
+  
+    #img("extra_tiles.png")
+    
+    This can sometimes cause players to gain extra tiles due to someone else's colonization.
+    
+    #colbreak()
+    
+    After colonization _some_ neighboring tiles (marked green) should be additionally granted (see green arrows) if they are not already owned.
+    
+    - To player A if they border with player A from 1 side, and with blocked tiles (water, lava, etc.) from the other 3
+    - To player B if they border with player A from 1 side, and with player B from the other 3
+    
+  
+  ]
+
+  /*
+  
   If after colonization any of the neighboring tiles (touching vertically or horizontally) itself only neighbors with tiles that can't be colonized (like water, lava, radiation, or the map border), or from one side with anther player and from three others with you, but is itself not owned by anyone then that tile should be granted to you additionally. 
+  */  
   
-  If you manage to encircle some territory (that is - there is a ring of your territory around it, be it with normal or military colonization) you gain all of it, unless the territory belongs to another player and has a city, fortress or the country capital inside. The encircled territory can contain some uncolonizable tiles like water, lava, or radiation. 
+  #columns(2)[
   
-  The military colonization can be used to completely conquer a nation (see cities), but it does have a price - it requires a payment of 2 ammunition to perform. In all aspects other than the cost and implications it works very much in the same way the normal one does, but can't be used to gain any "not owned" territory (that can only be done with the normal one). This colonization is also blocked by units of other players - you can't gain the tiles on which the units are located nor the ones behind them (that could potentially apply if you were to roll a #lucky()). 
+    #img("encircle.png")
+    #colbreak()
+  
+    If you manage to encircle some territory (that is - there is a ring of your territory around it, be it with normal or military colonization) you gain all of it, unless the territory belongs to another player and has a city, fortress or the country capital inside. The encircled territory can contain some blocked tiles like water, lava, or radiation. 
+  
+  ]
+  
+  The military colonization can be used to completely conquer a nation (see chapter #link(<cities>)[cities]), but it does have a price - it requires a payment of 2 ammunition to perform.
+  
+  Other than the cost it works very much in the same way the normal colonization does, but can't be used to gain any "not owned" territory (that can only be done with normal colonization). Military colonization is also blocked by units of other players - you can't gain the tiles on which the units are located nor the ones behind them (that could potentially apply if you were to roll a #lucky()). 
+
+  == bridges
+  
+  If you colonize at the end of a bridge you will also be able to gain tiles on the other side, notice that you gain tiles around the colonizing unit as per-usual. If the #icon("cross_unit.png", "Unit of The Cross") was to roll a #lucky() they would also get the tile marked with a pink dot. This mechanic also works with military colonization. 
 
   #columns(2)[
   
     #img("colonize_bridge_1.png")
-    #img("colonize_bridge_2.png")
     #colbreak()
-    
-    == bridges
-    
-    If you colonize at the end of a bridge you will also be able to gain tiles on the other side, notice that you gain tiles around the colonizing unit as per-usual. If the #icon("cross_unit.png", "Unit of The Cross") was to roll a #lucky() they would also get the tile marked with a pink dot. This mechanic also works with military colonization. 
+    #img("colonize_bridge_2.png")
   
   ]
 
@@ -448,10 +490,10 @@
   
   == moving
   
-  Every unit has 5 movement points available (or 6 if you have a parliament and the "tactical maps" upgrade - learn more in the // TODO #link(<upgrades>)("upgrades")). 
+  Every unit has 5 movement points available (or 6 if you have a parliament and the "tactical maps" upgrade - learn more in the #link(<upgrades>)[upgrades] chapter). 
   When you are moving a unit, every time you _enter_ a tile you subtract an appropriate number of movement points, if the resulting number is negative you cannot enter that tile. 
   
-  Inside of your borders every tile is worth 1 movement point, and outside 2 movement points. If your starting position is on a tile owned by a player and the ending one is on a no man's land then that unit needs to have an armor equipped to be able to perform that move (if you start from no man's terrain and end on it that requirement is not present). That means you can cross a no man's terrain with a unarmored unit if you don't stop there. 
+  Inside of your borders every tile is worth 1 movement point, and outside 2 movement points. If your starting position is on a tile owned by a player and the ending one is on a no man's land then that unit needs to have an armor equipped to be able to perform that move (if you start from no man's terrain and end on it that requirement is not present). You can cross a no man's terrain with a unarmored unit if you don't stop there. 
   
   You can't move any units though anything drawn on the map except for your other units, your capital, cities, fortresses, and rails. 
  
@@ -632,23 +674,19 @@
 
   #columns(2)[
   
-    #img("conquer_1.png")
+    #img("conquer_1.png") 
+    #img("conquer_2.png")
+    #v(1em)
+    
+    Making a move that results in any of the tiles around _your_ capital getting blocked with radiation is not allowed. 
+    
     #colbreak()
     
     There are multiple ways to take over a country, you can use military colonization to take any of the four tiles of its capital, it works similarly to colonizing buildings but you take over the whole country. You can also employ a direct nuclear strike at any of the four tiles of the capital to destroy it. In that case, the whole country becomes a disconected colony and you can start taking it over with normal colonization. 
-  
-  ]
-  
-  #columns(2)[
-  
-    #img("conquer_2.png")
-    #colbreak()
     
     You can also besiege cities, by blocking all the empty tiles around them with your units. If the city has a contact with water, lava, mountain slopes, or radiation those tiles can be ignored. Alternatively you can also use radiation to block all the tiles, the city should then be treated as destroyed and covered with radiation. 
   
   ]
-  
-  Making a move that results in any of the tiles around your capital getting blocked with radiation is not allowed. 
   
   If the country whose capital was taken has some other city (occupied capitals don't count) the capital moves to it. The city is redrawned to look like a capital, and the reverse is done with the old capital. You can also move a capital on your own accord if you want, but that can be the only thing you do in your turn (no income, no new units, no anything). 
   
